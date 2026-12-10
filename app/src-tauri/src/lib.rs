@@ -1,7 +1,15 @@
+//! Tauri shell for the myllm application and its command handlers.
+
 mod omlx;
 mod pi_agent;
 
+#[tauri::command]
+fn is_dev_build() -> bool {
+    cfg!(debug_assertions)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
+/// Starts the application and registers its Tauri plugins and commands.
 pub fn run() {
     let builder = tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
@@ -9,6 +17,7 @@ pub fn run() {
         .plugin(tauri_plugin_agent::init())
         .plugin(tauri_plugin_shell::init())
         .invoke_handler(tauri::generate_handler![
+            is_dev_build,
             omlx::chains::chains_list,
             omlx::chains::chain_steps,
             omlx::chains::chains_clear_trace,

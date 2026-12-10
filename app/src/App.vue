@@ -39,10 +39,10 @@ import PiSessionDialog from './components/PiSessionDialog.vue'
 import { buildChainAnalysisPrompt, inferTargetRepo } from './services/chain-analysis.js'
 import { useAgent } from './composables/use-agent.js'
 import { usePiAgent } from './composables/use-pi-agent.js'
-import { useUpdater } from '@7n/tauri-components/vue'
+import { useChangelogUpdater } from '@7n/tauri-updater/vue'
 
 const agent = useAgent()
-useUpdater()
+useChangelogUpdater({ changelogUrl: 'https://github.com/vitaliytv/myllm/releases/latest/download/changelog.json' })
 const agentOpen = ref(false)
 const auditOpen = ref(false)
 
